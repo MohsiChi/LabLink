@@ -67,6 +67,13 @@ function studentDemo() {
   };
 }
 
+if (new URLSearchParams(window.location.search).has('office')) {
+  const officeScript = document.createElement('script');
+  officeScript.src = 'https://appsforoffice.microsoft.com/lib/1/hosted/office.js';
+  officeScript.addEventListener('load', () => window.Office.onReady());
+  document.head.append(officeScript);
+}
+
 function staffDemo() {
   const returnPanel = document.querySelector('#return-panel');
   const ticketPanel = document.querySelector('#ticket-panel');
