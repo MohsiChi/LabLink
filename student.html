@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipment reservation · LabLink</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <span class="brand">LabLink</span>
+      <span class="demo-label">Interactive demo · sample data</span>
+    </div>
+  </header>
+  <main class="shell workspace" data-demo="student" data-step="0">
+    <header class="page-intro">
+      <div>
+        <p class="side-role">Student workspace</p>
+        <h1>Equipment reservation</h1>
+      </div>
+      <button class="btn secondary" id="demo-reset" type="button">Restart demo</button>
+    </header>
+
+    <dl class="definition-grid">
+      <div><dt>Requested time slot</dt><dd data-value="slot">15:00–16:00 (UTC+8)</dd></div>
+      <div><dt>Reservation number</dt><dd class="tag" data-value="booking">—</dd></div>
+      <div><dt>Reservation status</dt><dd data-value="status" role="status">Ready</dd></div>
+    </dl>
+
+    <div class="table-wrap">
+      <table aria-label="Equipment selected for this time slot">
+        <thead>
+          <tr><th scope="col">Asset tag</th><th scope="col">Equipment</th><th scope="col">Current status</th><th scope="col">Selected time</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" class="tag">CAM-001</th><td>Canon EOS R50</td><td>Idle</td><td data-value="availability">Available</td></tr>
+          <tr><th scope="row" class="tag">AUD-001</th><td>Zoom H5</td><td>Idle</td><td data-value="availability">Available</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="action-row">
+      <section class="event-history" aria-label="Event history" aria-live="polite">
+        <h2>Event history</h2>
+        <p class="muted" id="demo-empty">No events yet.</p>
+        <ol id="demo-events"></ol>
+      </section>
+      <button class="btn" id="demo-action" type="button">Confirm reservation</button>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Issue &amp; return · LabLink</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <span class="brand">LabLink</span>
+      <span class="demo-label">Interactive demo · sample data</span>
+    </div>
+  </header>
+  <main class="shell workspace" data-demo="staff" data-step="0">
+    <header class="page-intro">
+      <div>
+        <p class="side-role">Staff workspace</p>
+        <h1>Issue &amp; return</h1>
+      </div>
+      <button class="btn secondary" id="demo-reset" type="button">Restart demo</button>
+    </header>
+
+    <dl class="definition-grid">
+      <div><dt>Loan reference</dt><dd class="tag">LL-DEMO-OVERDUE</dd></div>
+      <div><dt>Asset tag</dt><dd class="tag" data-value="asset">DEMO-OVERDUE</dd></div>
+      <div><dt>Loan status</dt><dd data-value="status" role="status">In use</dd></div>
+    </dl>
+
+    <section class="surface" id="return-panel" aria-labelledby="return-title">
+      <h2 id="return-title" data-value="returnTitle">Record return</h2>
+      <dl class="details">
+        <div><dt>Return condition</dt><dd data-value="condition">Damaged</dd></div>
+        <div><dt>Damage description</dt><dd>Tripod mount loose</dd></div>
+      </dl>
+    </section>
+
+    <section class="surface" id="ticket-panel" aria-labelledby="ticket-title" hidden>
+      <h2 id="ticket-title" tabindex="-1">Ticket #6002</h2>
+      <dl class="details ticket-details">
+        <div><dt>Asset tag</dt><dd class="tag" data-value="asset">DEMO-OVERDUE</dd></div>
+        <div><dt>Return condition</dt><dd data-value="condition">Damaged</dd></div>
+        <div><dt>Damage description</dt><dd>Tripod mount loose</dd></div>
+      </dl>
+      <p class="ticket-status"><strong>Status</strong> Open</p>
+    </section>
+
+    <div class="action-row">
+      <p class="notice" id="return-notice" role="status" hidden>Repair ticket #6002 linked to DEMO-OVERDUE.</p>
+      <button class="btn" id="demo-action" type="button">Record damaged return</button>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,109 @@
+/* LabLink's palette, typography, controls, table, and detail grid,
+   adapted from LabLink/public/styles.css for a presentation-sized viewport. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #171917;
+  --muted: #525a54;
+  --line: #d9ddd9;
+  --soft: #f5f7f5;
+  --accent: #23493b;
+  --serif: "Baskervville", "Palatino Linotype", Georgia, serif;
+  --sans: "DM Sans", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 var(--sans); }
+h1, h2, p, dl, dd { margin: 0; }
+[hidden] { display: none !important; }
+.shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.top { border-bottom: 1px solid var(--line); }
+.top-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 47px; }
+.brand { font: 600 25px/1 var(--serif); }
+.demo-label { color: var(--muted); font-size: 14px; text-align: right; }
+.workspace { padding-block: 15px 12px; }
+.page-intro { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 16px; }
+.side-role { color: var(--muted); font: 600 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.page-intro h1 { margin-top: 3px; font: 500 clamp(2rem, 5vw, 2.75rem)/1 var(--serif); letter-spacing: -.04em; }
+.tag { font-family: var(--mono); }
+.muted { color: var(--muted); }
+
+.definition-grid {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr .78fr;
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+.definition-grid > div { padding: 9px 13px; background: var(--bg); }
+dt { color: var(--muted); font-size: 14px; }
+dd { margin-top: 2px; font-size: 20px; font-weight: 600; }
+[data-value="status"] { color: var(--accent); }
+
+.table-wrap { margin-top: 13px; }
+table { border-collapse: collapse; table-layout: fixed; width: 100%; text-align: left; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
+thead th {
+  padding-block: 7px;
+  border-bottom-color: var(--ink);
+  color: var(--muted);
+  font: 600 13px/1.3 var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+thead th:nth-child(1) { width: 18%; }
+thead th:nth-child(2) { width: 34%; }
+thead th:nth-child(3) { width: 19%; }
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+tbody th, [data-value="availability"] { font-weight: 600; }
+tbody th { font-size: 18px; }
+[data-value="availability"] { color: var(--accent); }
+
+.surface { border: 1px solid var(--line); margin-top: 13px; padding: 13px 16px; }
+.surface h2, .event-history h2 { font: 500 23px/1.15 var(--serif); letter-spacing: -.02em; }
+.details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); margin-top: 10px; gap: 10px 15px; }
+.details dd { font-size: 19px; }
+.ticket-details { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.35fr); }
+.ticket-status { margin-top: 9px; font-size: 15px; }
+.ticket-status strong { color: var(--muted); margin-right: .4rem; }
+
+.action-row { display: flex; align-items: start; gap: 16px; margin-top: 13px; }
+.action-row .btn { margin-left: auto; }
+.event-history h2 { margin-bottom: 4px; }
+.event-history ol { margin: 0; padding: 0; list-style: none; }
+.event-history li { display: grid; grid-template-columns: minmax(0, 185px) auto; gap: 12px; align-items: baseline; }
+.event-history time { font: 14px/1.5 var(--mono); color: var(--muted); }
+.notice { padding: 10px 13px; border-left: 3px solid var(--accent); background: var(--soft); }
+.btn {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 13px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--bg);
+  font: 650 16px/1.2 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn:hover { background: var(--accent); }
+.btn.secondary { min-height: 36px; background: var(--bg); border-color: var(--line); color: var(--ink); font-size: 14px; }
+.btn.secondary:hover { background: var(--soft); }
+.btn:focus-visible, #ticket-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 570px) {
+  .shell { width: calc(100% - 28px); }
+  .page-intro { gap: 8px; }
+  .btn.secondary { white-space: normal; }
+  .definition-grid, .ticket-details { grid-template-columns: 1fr; }
+  .action-row { flex-wrap: wrap; }
+  .event-history li { grid-template-columns: minmax(0, 1fr) auto; }
+  thead th { font-size: 11px; }
+  th, td { padding-inline: 5px; }
+  tbody th { font-size: 15px; overflow-wrap: anywhere; }
+  td { font-size: 14px; }
+}
