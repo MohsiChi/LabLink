@@ -1,0 +1,19 @@
+[hidden] { display: none !important; }
+.account-form { padding: 0; }
+.account-form button { border: 0; cursor: pointer; color: inherit; background: white; padding: .45rem .75rem; font-weight: 600; white-space: nowrap; }
+.account-form button:hover { background: var(--soft); }
+.side-account { padding-top: .4rem; overflow-wrap: anywhere; font-size: .9rem; }
+.notice { padding: .8rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); margin-bottom: 1rem; }
+.notice.error { border-color: #8a4030; background: #fbf3f0; }
+.notice .query-meta { margin-top: .25rem; }
+.surface + .form, .surface + details { margin-top: 1rem; }
+.form-grid + .actions, .form-grid + .after-form { margin-top: 1.1rem; }
+.check { display: flex; align-items: center; gap: .55rem; }
+.check input { width: 1.15rem; min-height: 1.15rem; margin: 0; }
+.section-gap { margin-top: 1.6rem; }
+.summary { cursor: pointer; color: var(--accent); }
+@media (max-width: 420px) {
+  .top-inner { flex-wrap: wrap; gap: .3rem .5rem; padding-block: .4rem; }
+  .account-form button { padding-inline: .4rem; }
+  .home-hero h1 { overflow-wrap: anywhere; }
+}

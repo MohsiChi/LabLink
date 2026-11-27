@@ -1,0 +1,5 @@
+/config/local.php
+__pycache__/
+*.py[cod]
+.env
+.env.*
